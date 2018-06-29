@@ -21,7 +21,7 @@ Note that the document is intended to reflect a hypothetical but real use case. 
 As a < type of user >, I want < some goal > so that < some reason >
 ----
 
-== Epic: Register and login
+== Epic 1: Register and login
 At this step, the user registers in the application for the first time or logs in.
 
 
@@ -59,41 +59,91 @@ As a visitor I need to read the terms and conditions of the queue so that I can 
 ==== Acceptance Criteria
 * The user can read the terms and conditions statement of the queue.
 
-=== User Story 4: Read terms and conditions
-As a visitor I need to read the terms and conditions of the queue so that I can complete my registration.
+=== User Story 4: Log out
+As a visitor I need to log out of the system so that I can log in as another user.
  
 ==== Acceptance Criteria
-* The user can read the terms and conditions statement of the queue.
+* At any moment, the logged in users can log out of the queue system (“Logout” button) and their ticket number must persist in the system.
+* Upon logout request, the user is sent to the login screen.
 
-=== User Story 3: Read terms and conditions
-As a visitor I need to read the terms and conditions of the queue so that I can complete my registration.
- 
-==== Acceptance Criteria
-* The user can read the terms and conditions statement of the queue.
+== Epic 2: Join and consult the queue
 
-=== User Story 3: Read terms and conditions
-As a visitor I need to read the terms and conditions of the queue so that I can complete my registration.
- 
-==== Acceptance Criteria
-* The user can read the terms and conditions statement of the queue.
+This step contains all functions to request a ticket and consult the status of the user in the queue.
 
-=== User Story 3: Read terms and conditions
-As a visitor I need to read the terms and conditions of the queue so that I can complete my registration.
+=== User Story 5: See the home screen
+As a visitor I want to see the home screen of the queue so that I can decide to join it.
  
 ==== Acceptance Criteria
-* The user can read the terms and conditions statement of the queue.
+* The user can see the current ticket number being served in the queue.
+* The user can request to join the queue (“Join” button).
+* The user can request to go back to the login screen (“Logout” button).
 
-=== User Story 3: Read terms and conditions
-As a visitor I need to read the terms and conditions of the queue so that I can complete my registration.
- 
-==== Acceptance Criteria
-* The user can read the terms and conditions statement of the queue.
 
-=== User Story 3: Read terms and conditions
-As a visitor I need to read the terms and conditions of the queue so that I can complete my registration.
+=== User Story 6: Request to join
+As a visitor I need to join the queue so that I can be served by the shop assistant.
  
 ==== Acceptance Criteria
-* The user can read the terms and conditions statement of the queue.
+* Upon request to join, if the queue is:
+** Stopped, the user gets a message reporting that.
+** Started, the user gets the first available ticket number and the estimated time to be attended.
+* The format of the ticket number is: Qxxx (e.g. Q047). When the value Q999 is reached, the numbering restarts at Q000. 
+* If a ticket number was removed from the system, it cannot be re-assigned unless it had been the last number assigned.
+* Each user can have only one ticket number at a time.
+* The user can see:
+** The assigned ticket number
+** Waiting time
+** The current ticket number being served
+* The user can cancel the request to join and go back to the login screen. The assigned ticket number will be removed.
+
+=== User Story 7: Calculate the waiting time
+As a visitor I want the waiting time to be estimated so that I can know when I am expected to be served.
+ 
+==== Acceptance Criteria
+* The waiting_time is calculated as: (Sum of last X attention_times / X) * (nº of non-attended customers in queue before me).
+* The attention_time is calculated as: the period between the moment the customer starts to be served and the moment the next customer is called.
+* If the end time of a visitor is not set, it is not used to calculate the attention time.
+* The waiting_time cannot be shorter than a configured minimum waiting_time. If that happens, the waiting_time is set to that configured minimum waiting_time.
+
+
+=== User Story 8: Show status of the queue
+As a visitor I need to see the status of the queue so that I know when I am expected to be served.
+ 
+==== Acceptance Criteria
+* The users can consult the status of the queue at any moment even if the user has closed the session or logged out.
+* If the user has a ticket number that was not called yet and logs in, the user will see:
+** his or her ticket number
+** the waiting time to be served (recalculated) 
+** the current ticket number being served.
+* The user can quit from the queue (“Cancel” operation) at any moment.
+* Upon cancellation of the user request to join the queue, the user gets back to the home screen and the ticket number that was assigned to this user is removed from the system.
+* The user can request to go back to the login screen (“Logout” button).
+
+== Epic 3: Operate the queue
+
+It contains all functions that allow to manage the queue in order to configure it and serve the active turn.
+
+=== User Story 9: Call next customer
+
+As the owner I need to close the current customer service so that I can call next customer.
+ 
+==== Acceptance Criteria
+* The owner can see the ticket number of current customer.
+* The owner can call next customer (“Next” button), which will be the first in the queue that is non-attended.
+* Upon a call for a new customer:
+** The service end time for current customer (if any) gets updated with current time.
+** The service start time for the new customer (if any) gets updated with current time.
+** The displayed ticket number is updated to the ticket number of the new customer (if any). If there are no new customers, no ticket number is displayed.
+** The attention time is updated.
+
+=== User Story 10: Start the queue
+
+As the owner I need to start the queue so that my customers can join the queue.
+ 
+==== Acceptance Criteria
+
+* The owner can start the queue by pressing the “Start” button.
+* The system will ask the customer to confirm that he or she wants to start the queue.
+* Upon a queue start confirmation, the numbering of the queue is reset to Q000.
 
 
 = UI
