@@ -1,0 +1,250 @@
+:toc: macro
+toc::[]
+
+image::images/jumpthequeue/scene.png[, link="images/jumpthequeue/scene.png"]
+
+= Introduction
+Customers value their time as much as business owners do, and existing ticket dispensers do not help caring about them. Currently, customers need to physically go to the establishment, take a number and wait for a while. Not only is this system inefficient, as customers have to book an unreasonable amount of time only to get to the shop assistant, but also a sales barrier, as many customers get discouraged and walk away, or do not even visit the shop.
+
+Our clients will benefit from this outstanding application by being able to manage their queue, contributing to a relaxed visit through their shop and prescribing customers when to approach their desk. 
+
+This application helps improve the customer satisfaction as it eliminates the need to wait standing, reduces the actual and perceived wait time and improves the business image.
+
+
+[NOTE]
+==== 
+Note that the document is intended to reflect a hypothetical but real use case. The design reflects this by trying to be complete. But the implementation is simplified in order to serve as an example. Where implementation differs from design, this is noted with an icon or symbol like : =>  and a comment about the nature of the difference. 
+====
+
+= User Stories
+----
+As a < type of user >, I want < some goal > so that < some reason >
+----
+
+== Epic: Register and login
+At this step, the user registers in the application for the first time or logs in.
+
+
+=== User Story 1: Show the login screen
+As a visitor, I need to access the login screen so that I can access the service provided by the shop.
+ 
+==== Acceptance Criteria
+* The user can choose to register or log in.
+* The user can enter his or her username and password.
+* The username must be an email.
+* If the user requests to log in, the system checks if the user has entered a valid username and password.
+* If the user has requested to log in and the username or password are missing or are not valid, the system informs the user.
+* The user can request a password reminder email be sent to his or her registered email account.
+
+
+=== User Story 2: Register in the queue system
+As a visitor I want to fill in the registration form so that I can get registered in the queue system.
+
+==== Acceptance Criteria
+* The user can enter the following mandatory information:
+** Username, which must be a valid email account
+** Password
+** Name
+** Telephone
+* By default the commercial notifications are activated. 
+* The user can refuse to receive commercial notifications.
+* The user can accept the terms and conditions.
+* The user can click the “No robot” captcha.
+* Once the terms & conditions are accepted and the “No robot” captcha is checked, the “Accept” button is enabled.
+
+
+=== User Story 3: Read terms and conditions
+As a visitor I need to read the terms and conditions of the queue so that I can complete my registration.
+ 
+==== Acceptance Criteria
+* The user can read the terms and conditions statement of the queue.
+
+=== User Story 4: Read terms and conditions
+As a visitor I need to read the terms and conditions of the queue so that I can complete my registration.
+ 
+==== Acceptance Criteria
+* The user can read the terms and conditions statement of the queue.
+
+=== User Story 3: Read terms and conditions
+As a visitor I need to read the terms and conditions of the queue so that I can complete my registration.
+ 
+==== Acceptance Criteria
+* The user can read the terms and conditions statement of the queue.
+
+=== User Story 3: Read terms and conditions
+As a visitor I need to read the terms and conditions of the queue so that I can complete my registration.
+ 
+==== Acceptance Criteria
+* The user can read the terms and conditions statement of the queue.
+
+=== User Story 3: Read terms and conditions
+As a visitor I need to read the terms and conditions of the queue so that I can complete my registration.
+ 
+==== Acceptance Criteria
+* The user can read the terms and conditions statement of the queue.
+
+=== User Story 3: Read terms and conditions
+As a visitor I need to read the terms and conditions of the queue so that I can complete my registration.
+ 
+==== Acceptance Criteria
+* The user can read the terms and conditions statement of the queue.
+
+=== User Story 3: Read terms and conditions
+As a visitor I need to read the terms and conditions of the queue so that I can complete my registration.
+ 
+==== Acceptance Criteria
+* The user can read the terms and conditions statement of the queue.
+
+
+= UI
+
+== Flow
+The basic flow of the application can be:
+
+image::images/jumpthequeue/flow.png[, link="images/jumpthequeue/flow.png"]
+
+
+* Fill in a form to give your name and private data and then press a button with “Register”
+* In case of validation errors, an error message will be shown
+* If there are no errors then an Access Code will be generated which will be shown on a next page. The access code can optionally be provided with proposed access time.
+* From this page you can show a view of the current Queue, with the list of people queued
+
+== Mock-ups
+
+image::images/jumpthequeue/mockups.png[, link="images/jumpthequeue/mockups.png"]
+
+= Model 
+
+image::images/jumpthequeue/model.png[, link="images/jumpthequeue/model.png"]
+
+image::images/jumpthequeue/event.png[, link="images/jumpthequeue/event.png"]
+ 
+====
+=> the Event item is not further developed nor implemented 
+====
+
+== Predicates
+
+====
+_Definition_::
+----
+< function name > = < parameters > => < *pure* function >
+----
+
+_or_::
+----
+< function name > = trivial : < trivial description >
+----
+====
+
+[subs=+macros]
+----
+isnull = (v) => v === null
+notnull = (v) => !isnull(v)
+ 
+isempty = (s: string) => s.length === 0
+notempty = (s: string) => !notempty(s)
+ 
+isEmailAddress = trivial: notnull + notempty + pass:quotes[_consists of_] <name>@<domain.toplevel>
+ 
+isTelephoneNumber = trivial: notnull + notempty + pass:quotes[_consists of sequence of numbers or spaces (i.e. “4 84 28 81”)_]
+----
+
+== Types
+
+====
+_Definition_:: 
+[subs=+macros]
+----
+type < alias > :: < type defs > with predicated: < list of predicates >
+----
+
+_or_::
+----
+type < alias > :: trivial: < trivial description >
+----
+====
+
+[subs=+macros]
+----
+type ID :: trivial: Unique Atomic Identifier
+ 
+type NamedItem :: string 
+with predicates: notnull, notempty
+ 
+type EmailAddress :: string
+with predicates: isEmailAddress 
+ 
+type TelephoneNumber :: string 
+with predicates: isTelephoneNumber 
+ 
+type Option<T> :: None | T
+ 
+type Result<T> :: Error | T
+ 
+type Error :: trivial: Error information with code & error description
+----
+
+== Entities & Value Objects
+
+[cols="2", options="header"]
+|===========================
+2+| Sequence (Entity)
+s| Field    s| Type
+| Id        | ID
+| Number    | nameItem
+|===========================
+
+[cols="2", options="header"]
+|===========================
+2+|AccessCode (Entity)
+s|Field     s|Type
+|Id         |ID
+|Code       |NamedItem 
+|Valid      |boolean
+|Visitor    |NamedItem
+|Telephone  |Option<TelephoneNumber>
+|Email      |Option<EmailAddress>
+|===========================
+ 
+[cols="2", options="header"]
+|=========================== 
+2+|Request
+s|Field     s|Type
+|Name       |NameItem
+|Telephone  |Option<TelephoneNumber>
+|Email      |Option<EmailAddress>
+|=========================== 
+ 
+[cols="2", options="header"]
+|=========================== 
+2+|ProvidedAccessCode
+s|Field      s|Type
+|Name       |NamedItem
+|Code       |NamedItem
+|QueueName  |NamedItem
+|Date&Time  |Option<DateTime>
+|=========================== 
+ 
+There must be a 1 - 1 relationship between a ProvidedAccessCode and an AccessCode. 
+
+== Service Catalog
+
+====
+_Definition_::
+---- 
+< service/function name > :: < parameters> => < return type >
+---- 
+====
+
+----
+registerEvent :: ( sequence: Sequence ) => Result<ProvidedAccessCode>
+----
+
+Send Sequence and obtain an AccessCode or Error result.
+
+---- 
+showList :: ( accesscode: NamedItem ) => Result<OrderedList<ProvidedAccessCode>>
+----
+
+Send AccessCode and receive an ordered list of access code with visitor name etc or Error result.
